@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moonrao — Profile</title>
+  <style>
+    :root{--accent:#1f8feb;--bg:#f6f9ff}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, Arial, sans-serif;background:var(--bg);margin:0;color:#0f172a}
+    header{background:#fff;border-bottom:1px solid #e6eefc;position:sticky;top:0;z-index:20}
+    .container{max-width:1000px;margin:0 auto;padding:20px}
+    .nav{display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:700;color:var(--accent)}
+    nav ul{list-style:none;padding:0;margin:0;display:flex;gap:18px}
+    nav a{text-decoration:none;color:#0f172a;padding:8px 10px;border-radius:8px}
+    nav a:hover{background:rgba(31,143,235,0.08)}
+    .hero{padding:56px 0;display:flex;gap:24px;align-items:center}
+    .hero .left{flex:1}
+    .hero h1{margin:0 0 12px 0;font-size:28px}
+    .hero p{margin:0;color:#334155}
+    .card{background:#fff;padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.04)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    section{padding:28px 0}
+    .about-intro{line-height:1.6}
+    .btn{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--accent);color:#fff;text-decoration:none}
+    footer{padding:28px 0;text-align:center;color:#64748b}
+    /* mobile */
+    @media(max-width:720px){
+      .hero{flex-direction:column;align-items:flex-start}
+      nav ul{display:none}
+      .menu{display:inline-block}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">Moonrao</div>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="menu" aria-label="menu" onclick="toggleMenu()" style="display:none">☰</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="home" class="hero">
+      <div class="left">
+        <h1>Welcome — Moonrao</h1>
+        <p>We provide professional website designing and development services. Explore our services below or get in touch directly.</p>
+        <p style="margin-top:12px"><a class="btn" href="#contact">Contact Us</a></p>
+      </div>
+      <div class="card" style="width:320px">
+        <strong>Our Services</strong>
+        <ul style="margin-top:8px;padding-left:18px;color:#334155">
+          <li>Website Design & Development</li>
+          <li>Branding and UI/UX</li>
+          <li>Custom Business Websites</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2>Services</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Website Development</h3>
+          <p>Responsive websites, e-commerce platforms, and SaaS front-end/back-end solutions.</p>
+        </div>
+        <div class="card">
+          <h3>Design</h3>
+          <p>Prototypes and high-resolution graphics using Figma and Adobe tools.</p>
+        </div>
+        <div class="card">
+          <h3>Custom Solutions</h3>
+          <p>Tailor-made websites to suit your business requirements.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About Us — Moonrao</h2>
+      <div class="card about-intro">
+        <p><strong>We provide professional website design services</strong> that help businesses establish a strong online presence. Our team focuses on creating modern, user-friendly, and fully responsive websites that meet client needs.</p>
+        <p><strong>Moonrao</strong> is a valued member of our company, contributing skills and expertise in delivering high-quality website design and development projects.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="card">
+        <form onsubmit="submitForm(event)">
+          <label style="display:block;margin-bottom:8px">Name<br><input id="name" required style="width:100%;padding:8px;margin-top:6px;border-radius:8px;border:1px solid #e2e8f0"></label>
+          <label style="display:block;margin-bottom:8px">Email or Phone<br><input id="contactinfo" required style="width:100%;padding:8px;margin-top:6px;border-radius:8px;border:1px solid #e2e8f0"></label>
+          <label style="display:block;margin-bottom:8px">Message<br><textarea id="message" required style="width:100%;padding:8px;margin-top:6px;border-radius:8px;border:1px solid #e2e8f0"></textarea></label>
+          <button class="btn" type="submit">Send</button>
+        </form>
+        <p id="note" style="margin-top:12px;color:#475569"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Moonrao — All rights reserved</div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function toggleMenu(){
+      const ul = document.querySelector('nav ul');
+      if(!ul) return;
+      ul.style.display = ul.style.display === 'flex' ? 'none' : 'flex';
+    }
+    function submitForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      document.getElementById('note').textContent = `Thank you ${name} — your message has been received. We will contact you soon.`;
+    }
+  </script>
+</body>
+</html>
